@@ -747,12 +747,12 @@ export function Cookies() {
   const decide = (v: string) => { try { localStorage.setItem('zs-cookies', v) } catch { /* ignore */ } setShow(false) }
   if (!show) return null
   return (
-    <div className="fixed bottom-5 left-5 right-24 z-40 max-w-md rounded-2xl border border-white/15 bg-black/90 p-5 text-sm backdrop-blur-xl sm:right-auto">
+    <div className="fixed inset-x-4 bottom-24 z-40 mx-auto max-w-md rounded-2xl border border-white/15 bg-black/90 p-5 text-center text-sm backdrop-blur-xl sm:bottom-6">
       <p className="text-white/70">
         {lang === 'pt' ? 'Usamos cookies essenciais e de análise para melhorar o site.' : 'We use essential and analytics cookies to improve the site.'}{' '}
         <Link href="/cookies" className="underline">{lang === 'pt' ? 'Saber mais' : 'Learn more'}</Link>
       </p>
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex justify-center gap-2">
         <button onClick={() => decide('all')} className="btn-light !px-4 !py-2 text-xs">{lang === 'pt' ? 'Aceitar' : 'Accept'}</button>
         <button onClick={() => decide('essential')} className="btn-ghost !px-4 !py-2 text-xs">{lang === 'pt' ? 'Só essenciais' : 'Essential only'}</button>
       </div>
