@@ -26,13 +26,13 @@ function Sel({ children, label, color, delay }: { children: React.ReactNode; lab
   return (
     <span ref={ref} className="relative inline-block" style={d}>
       {children}
-      <span className="sel pointer-events-none absolute -inset-1.5 rounded-md border" style={{ borderColor: color, background: `${color}14` }} aria-hidden="true">
+      <span className="sel pointer-events-none absolute max-md:!hidden -inset-1.5 rounded-md border" style={{ borderColor: color, background: `${color}14` }} aria-hidden="true">
         {['-left-1 -top-1', '-right-1 -top-1', '-left-1 -bottom-1', '-right-1 -bottom-1'].map((p) => (
           <span key={p} className={`absolute h-2 w-2 border bg-black ${p}`} style={{ borderColor: color }} />
         ))}
         <span className="absolute -bottom-7 left-1/2 hidden -translate-x-1/2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-normal tracking-normal text-black sm:block" style={{ background: color }}>{size}</span>
       </span>
-      <span className="sel-cur pointer-events-none absolute -bottom-3 -right-3 z-10 flex items-start" aria-hidden="true">
+      <span className="sel-cur pointer-events-none absolute max-md:!hidden -bottom-3 -right-3 z-10 flex items-start" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" className="drop-shadow-[0_3px_8px_rgba(0,0,0,.6)]"><path d="M4 2.5 20 11l-7 1.8L9.5 20 4 2.5Z" fill={color} stroke="#000" strokeWidth="1.2" strokeLinejoin="round" /></svg>
         <span className="mt-4 -ml-1 whitespace-nowrap rounded-full rounded-tl-none px-2.5 py-1 font-sans text-[11px] font-bold leading-normal tracking-normal text-black shadow-lg" style={{ background: color }}>{label}</span>
       </span>
@@ -67,7 +67,7 @@ export function Hero() {
           </Reveal>
         </h1>
         <Reveal delay={400} className="mt-8">
-          <Sel label="Copy" color="#34d399" delay={2.2}><p className="mx-auto max-w-2xl px-3 py-2 text-lg leading-relaxed text-white/65 md:text-xl">{c.hero.sub}</p></Sel>
+          <Sel label="Copy" color="#34d399" delay={2.2}><p className="mx-auto max-w-2xl px-1 py-2 text-base leading-relaxed text-white/65 sm:text-lg md:px-3 md:text-xl">{c.hero.sub}</p></Sel>
         </Reveal>
 
         <Reveal delay={520} className="mt-10 flex flex-col items-center justify-center gap-8 sm:flex-row">
@@ -158,7 +158,7 @@ export function WordReveal({ text }: { text: string }) {
 /* ── PAINS (with mini illustrations) ──────────────────────────────────── */
 function PainArt({ i, pt }: { i: number; pt: boolean }) {
   if (i === 0) return (
-    <div className="w-full rounded-xl bg-white p-3 text-[10px] text-black/70 shadow-xl">
+    <div className="w-full overflow-hidden rounded-xl bg-white p-3 text-[10px] text-black/70 shadow-xl">
       <div className="flex items-center gap-2 rounded-md bg-black/5 px-2 py-1"><Icon name="lock" className="h-3 w-3 text-red-600" /><span className="font-semibold text-red-600">{pt ? 'Não seguro' : 'Not secure'}</span><span className="truncate text-black/40">http://empresa-2019.co.mz</span></div>
       <div className="mt-3 h-16 rounded bg-gradient-to-r from-sky-300 to-yellow-200 [transform:scaleX(1.25)]" />
       <p className="mt-2 font-serif text-sm font-bold text-blue-800 underline">{pt ? 'BEM-VINDO AO NOSSO SITE!!!' : 'WELCOME TO OUR WEBSITE!!!'}</p>
@@ -328,14 +328,14 @@ export function Services({ full = false }: { full?: boolean }) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.services.items.map(([title, items], i) => (
             <Reveal key={title} delay={(i % 3) * 80}>
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-white/30 hover:bg-white hover:text-black">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-5 md:p-7 transition-all duration-500 hover:-translate-y-1 hover:border-white/30 hover:bg-white hover:text-black">
                 <div className="flex items-start justify-between">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-black transition-colors duration-500 group-hover:bg-black group-hover:text-white">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-black transition-colors duration-500 group-hover:bg-black group-hover:text-white md:h-14 md:w-14">
                     <Icon name={SERVICE_ICONS[i]} className="h-6 w-6" />
                   </span>
                   <span className="font-mono text-xs opacity-40">0{i + 1}</span>
                 </div>
-                <h3 className="mt-10 text-2xl font-bold tracking-tight">{title}</h3>
+                <h3 className="mt-5 text-xl font-bold tracking-tight md:mt-10 md:text-2xl">{title}</h3>
                 <ul className="mt-4 space-y-2">
                   {items.map((it) => (
                     <li key={it} className="flex items-center gap-2 text-sm opacity-65"><Icon name="check" className="h-4 w-4 shrink-0" />{it}</li>
@@ -405,15 +405,15 @@ export function Work({ limit }: { limit?: number }) {
             return (
               <Reveal key={p.id}>
                 <div className="gborder group transition-transform duration-500 hover:-translate-y-1">
-                  <div className="gin grid items-center gap-8 p-4 md:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8">
+                  <div className="gin grid items-center gap-6 p-3 sm:p-4 md:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8">
                     <Link href={`/projects/${p.id}`} className={`block lg:col-span-7 ${i % 2 ? 'lg:order-2' : ''}`} aria-label={p.title}>
                       <Browser src={p.image} title={p.title} url={url} />
                     </Link>
                     <div className={`px-2 pb-4 lg:col-span-5 lg:px-0 lg:pb-0 ${i % 2 ? 'lg:order-1' : ''}`}>
                       <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-black">{p.category}</span>
-                      <h3 className="display mt-5 text-3xl md:text-5xl">{p.title}</h3>
-                      <div className="mt-6 flex flex-wrap gap-2">{p.technologies.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-                      <div className="mt-8 flex flex-wrap gap-3">
+                      <h3 className="display mt-4 text-[1.75rem] leading-tight md:mt-5 md:text-5xl">{p.title}</h3>
+                      <div className="mt-4 flex flex-wrap gap-2 md:mt-6">{p.technologies.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+                      <div className="mt-6 flex flex-wrap gap-2 md:mt-8 md:gap-3">
                         <Link href={`/projects/${p.id}`} className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-sm font-semibold text-black transition hover:bg-white/85">
                           {c.work.view}<span className="grid h-8 w-8 place-items-center rounded-full bg-black text-white"><Icon name="arrowUR" className="h-4 w-4" /></span>
                         </Link>
@@ -446,16 +446,19 @@ export function Process() {
     <section className="section">
       <div className="wrap">
         <SectionHead kicker={c.process.kicker} icon="clock" title={c.process.title} />
-        <div className="relative grid gap-4 md:grid-cols-4">
+        <div className="relative grid gap-2 md:grid-cols-4 md:gap-4">
           <div className="absolute left-0 right-0 top-[44px] hidden h-px bg-gradient-to-r from-transparent via-white/25 to-transparent md:block" />
           {c.process.steps.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 110} className="relative">
-              <span className="relative z-10 grid h-[88px] w-[88px] place-items-center rounded-full border border-white/15 bg-black">
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-black"><Icon name={STEP_ICONS[i]} className="h-6 w-6" /></span>
+            <Reveal key={t} delay={i * 110} className="relative flex gap-5 md:block">
+              {i < 3 && <span className="absolute bottom-[-1rem] left-[31px] top-16 w-px bg-white/15 md:hidden" />}
+              <span className="relative z-10 grid h-16 w-16 shrink-0 place-items-center rounded-full border border-white/15 bg-black md:h-[88px] md:w-[88px]">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-black md:h-14 md:w-14"><Icon name={STEP_ICONS[i]} className="h-5 w-5 md:h-6 md:w-6" /></span>
               </span>
-              <p className="mt-6 font-mono text-xs text-white/40">{lang === 'pt' ? 'PASSO' : 'STEP'} 0{i + 1}</p>
+              <div className="pb-6 md:pb-0">
+              <p className="mt-1 font-mono text-xs text-white/40 md:mt-6">{lang === 'pt' ? 'PASSO' : 'STEP'} 0{i + 1}</p>
               <h3 className="mt-2 text-xl font-bold">{t}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/55">{d}</p>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -680,7 +683,7 @@ export function Contact() {
                   const inner = (
                     <>
                       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-black"><Icon name={it.icon} /></span>
-                      <span className="min-w-0"><span className="block text-xs uppercase tracking-[0.15em] text-white/45">{it.k}</span><span className="block truncate font-medium">{it.v}</span></span>
+                      <span className="min-w-0"><span className="block text-xs uppercase tracking-[0.15em] text-white/45">{it.k}</span><span className="block break-words font-medium">{it.v}</span></span>
                     </>
                   )
                   return (
@@ -699,7 +702,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={120} className="lg:col-span-7">
-            <form onSubmit={submit} noValidate className="h-full rounded-[2rem] bg-white p-7 text-black md:p-10">
+            <form onSubmit={submit} noValidate className="h-full rounded-[2rem] bg-white p-5 text-black sm:p-7 md:p-10">
               <p className="text-2xl font-bold">{lang === 'pt' ? 'Peça o seu orçamento' : 'Request your quote'}</p>
               <p className="mt-1 text-sm text-black/50">{lang === 'pt' ? 'Gratuito e sem compromisso.' : 'Free, no commitment.'}</p>
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
