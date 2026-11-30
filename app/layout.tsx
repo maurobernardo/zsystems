@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Syne, DM_Sans } from 'next/font/google'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import Script from 'next/script'
 import { Analytics }     from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -8,17 +8,10 @@ import { LanguageProvider } from '@/contexts/LanguageContext'
 import GoogleAnalytics      from '@/components/GoogleAnalytics'
 
 /* ─── Fonts ──────────────────────────────────────────────────────────────── */
-const syne = Syne({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-})
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-dm-sans',
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
   display: 'swap',
 })
 
@@ -100,7 +93,7 @@ const jsonLd = {
 /* ─── Root Layout ────────────────────────────────────────────────────────── */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt" className={`${syne.variable} ${dmSans.variable}`}>
+    <html lang="pt" className={jakarta.variable}>
       <head>
         <Script
           id="json-ld-schema"
@@ -110,14 +103,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <meta name="theme-color" content="#020408" />
-        <meta name="msapplication-TileColor" content="#020408" />
+        <meta name="theme-color" content="#000000" />
+        <meta name="msapplication-TileColor" content="#000000" />
         <meta name="geo.region" content="MZ-S" />
         <meta name="geo.placename" content="Beira, Moçambique" />
         <meta name="geo.position" content="-19.8436;34.8389" />
         <meta name="ICBM" content="-19.8436, 34.8389" />
       </head>
-      <body className={dmSans.className}>
+      <body className={jakarta.className}>
         <LanguageProvider>{children}</LanguageProvider>
 
         {/* Vercel Analytics — sem cookies, compatível com RGPD */}

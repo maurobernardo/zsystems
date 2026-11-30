@@ -1,41 +1,36 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Team from "@/components/Team";
-import Services from "@/components/Services";
-import Testimonials from "@/components/Testimonials";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import SocialSidebar from "@/components/SocialSidebar";
-import AnnouncementPopup from "@/components/AnnouncementPopup";
-import FloatingWhatsapp from "@/components/FloatingWhatsapp";
-import SplashScreen from "@/components/SplashScreen";
-import CookieBanner from "@/components/CookieBanner";
-import BackToTop from "@/components/BackToTop";
-import FAQ from "@/components/FAQ";
-import HowWeWork from "@/components/HowWeWork";
+'use client'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import {
+  Shell, Hero, Blink, WordReveal, Work, Pains, Pieces, Impact, Receive, Services,
+  About, Process, Team, Testimonials, FAQ, CTA, Contact,
+} from '@/components/sections'
+import { useCopy } from '@/components/ui'
 
 export default function Home() {
+  const { c } = useCopy()
   return (
-    <main className="min-h-screen pt-0 mt-0">
-      <SocialSidebar />
-      <FloatingWhatsapp />
+    <>
       <Header />
-      <Hero />
-      <About />
-      <Team />
-      <Services />
-      <HowWeWork />
-      <Testimonials />
-      <Projects />
-      <FAQ />
-      <Contact />
+      <Shell>
+        <Hero />
+        <Blink />
+        <WordReveal text={c.blink.body} />
+        <Work limit={4} />
+        <Pains />
+        <Pieces />
+        <Impact />
+        <Receive />
+        <Services />
+        <About />
+        <Process />
+        <Team />
+        <Testimonials />
+        <FAQ />
+        <CTA />
+        <Contact />
+      </Shell>
       <Footer />
-      <AnnouncementPopup />
-      <SplashScreen />
-      <CookieBanner />
-      <BackToTop />
-    </main>
-  );
+    </>
+  )
 }

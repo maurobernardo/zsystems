@@ -49,7 +49,7 @@ export const translations = {
     services: {
       tagline: 'Our Services',
       title: 'Services built to scale your business',
-      subtitle: 'ZSystems offers end-to-end services across web, systems, mobile, design and infrastructure—focused on performance, reliability and growth.',
+      subtitle: 'ZSystems offers end-to-end services across web, systems, mobile, design and infrastructure, focused on performance, reliability and growth.',
       areas: {
         webDev: {
           title: 'Web Development',
@@ -215,7 +215,7 @@ export const translations = {
     services: {
       tagline: 'Os Nossos Serviços',
       title: 'Serviços feitos para escalar o seu negócio',
-      subtitle: 'A ZSystems oferece serviços completos em web, sistemas, mobile, design e infraestrutura — com foco em performance, confiabilidade e crescimento.',
+      subtitle: 'A ZSystems oferece serviços completos em web, sistemas, mobile, design e infraestrutura, com foco em performance, confiabilidade e crescimento.',
       areas: {
         webDev: {
           title: 'Desenvolvimento Web',
