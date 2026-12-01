@@ -471,8 +471,11 @@ export function Process() {
 export function Team() {
   const { c, lang } = useCopy()
   const t = translations[lang].team
-  const [ceo, ...rest] = team
+  const [ceo, ...others] = team
   const ceoData = t[ceo.key]
+  const coo = others.find((m) => m.key === 'developer1')!
+  const cooData = t[coo.key]
+  const rest = others.filter((m) => m !== coo)
   return (
     <section id="equipa" className="section scroll-mt-24">
       <div className="wrap">
@@ -513,11 +516,32 @@ export function Team() {
           </article>
         </Reveal>
 
+        <Reveal>
+          <article className="gborder mt-4">
+            <div className="gin relative grid md:grid-cols-12">
+              <div className="relative p-3 md:col-span-4 md:p-4">
+                <div className="relative aspect-square overflow-hidden rounded-[1.4rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                  <Image src={coo.image} alt={cooData.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-contain object-bottom" />
+                </div>
+              </div>
+              <div className="relative flex flex-col justify-center px-6 pb-8 pt-2 md:col-span-8 md:px-10 md:py-10">
+                <Kicker icon="bolt">{cooData.role}</Kicker>
+                <h3 className="display mt-5 text-4xl md:text-5xl">{cooData.name}</h3>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">{cooData.bio}</p>
+                <div className="mt-7 flex items-center gap-4 border-t border-white/10 pt-5">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">{lang === 'pt' ? 'Siga' : 'Follow'}</span>
+                  <MemberSocials links={coo.socials} />
+                </div>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+
         <div className="mb-6 mt-14 flex items-center gap-4">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/45">{c.team.rest}</p>
           <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {rest.map((m, i) => {
             const p = t[m.key]
             return (

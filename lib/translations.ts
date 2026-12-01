@@ -101,8 +101,8 @@ export const translations = {
       },
       developer1: {
         name: 'Frank Walter Simbine',
-        role: 'Web Developer',
-        bio: 'Web developer focused on building modern, responsive and performant web applications for businesses.',
+        role: 'Co-founder & COO',
+        bio: 'Runs day-to-day operations at Z-Systems. He organises the team, sets delivery deadlines and makes sure every project reaches the client the way it was promised. He is also a web developer and still writes code.',
       },
       developer2: {
         name: 'Helton Samo Cunha Jr',
@@ -267,8 +267,8 @@ export const translations = {
       },
       developer1: {
         name: 'Frank Walter Simbine',
-        role: 'Desenvolvedor Web',
-        bio: 'Desenvolvedor web focado em construir aplicações web modernas, responsivas e performáticas para empresas.',
+        role: 'Co-fundador & COO',
+        bio: 'Coordena as operações da Z-Systems. Organiza a equipa, define prazos de entrega e garante que cada projecto chega ao cliente como foi prometido. É também desenvolvedor web e continua a escrever código.',
       },
       developer2: {
         name: 'Helton Samo Cunha Jr',
