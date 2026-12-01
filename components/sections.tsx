@@ -283,7 +283,7 @@ const VALUE_ICONS = ['bulb', 'shield', 'chat', 'headset']
 export function About({ full = false }: { full?: boolean }) {
   const { c } = useCopy()
   return (
-    <section className="section">
+    <section id="sobre" className="section scroll-mt-20">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
         <Reveal className="relative lg:col-span-6">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
@@ -319,7 +319,7 @@ const SERVICE_ICONS = ['globe', 'layers', 'phone', 'palette', 'server', 'chart']
 export function Services({ full = false }: { full?: boolean }) {
   const { c } = useCopy()
   return (
-    <section id="servicos" className="section">
+    <section id="servicos" className="section scroll-mt-20">
       <div className="wrap">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHead kicker={c.services.kicker} icon="code" title={c.services.title} sub={c.services.sub} />
@@ -395,7 +395,7 @@ export function Work({ limit }: { limit?: number }) {
   const { c, lang } = useCopy()
   const projects = getProjects(lang).slice(0, limit)
   return (
-    <section id="projectos" className="section relative overflow-hidden">
+    <section id="projectos" className="section scroll-mt-20 relative overflow-hidden">
       <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-white/[0.05] blur-3xl" />
       <div className="wrap relative">
         <SectionHead kicker={c.work.kicker} icon="rocket" title={c.work.title} sub={c.work.sub} />
@@ -524,8 +524,11 @@ export function Team() {
               <Reveal key={m.key} delay={i * 80} className="h-full">
                 <article className="gborder gborder-sm group h-full transition-transform duration-500 hover:-translate-y-1.5">
                   <div className="gin flex flex-col p-2.5">
-                    <div className="relative aspect-square overflow-hidden rounded-[1.1rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                    <div tabIndex={0} className="relative aspect-square overflow-hidden rounded-[1.1rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)] outline-none">
                       <Image src={m.image} alt={p.name} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-contain object-bottom transition-transform duration-700 group-hover:scale-105" />
+                      <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/95 via-black/70 to-black/10 p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
+                        <p className="translate-y-3 text-left text-sm leading-relaxed text-white/90 transition-transform duration-500 group-hover:translate-y-0 group-focus-within:translate-y-0">{p.bio}</p>
+                      </div>
                     </div>
                     <div className="flex flex-1 flex-col items-center p-3.5 pb-2 text-center">
                       <p className="text-lg font-bold leading-tight">{p.name}</p>
@@ -669,7 +672,7 @@ export function Contact() {
   ]
 
   return (
-    <section id="contacto" className="section">
+    <section id="contacto" className="section scroll-mt-20">
       <div className="wrap">
         <SectionHead kicker={c.contact.kicker} icon="mail" title={c.contact.title} sub={c.contact.sub} />
         <div className="grid gap-4 lg:grid-cols-12">

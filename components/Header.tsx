@@ -22,6 +22,25 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   useEffect(() => { setOpen(false) }, [pathname])
+
+  // Scrollspy: the section crossing the upper third of the screen is the active one
+  const [active, setActive] = useState('topo')
+  useEffect(() => {
+    if (pathname !== '/') return
+    const ids = ['topo', 'projectos', 'servicos', 'sobre', 'equipa', 'contacto']
+    const onScroll = () => {
+      const line = window.innerHeight / 3
+      let current = 'topo'
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) current = id
+      }
+      setActive(current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [pathname])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
@@ -29,15 +48,19 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  // Same order as the sections on the home page
   const links = [
-    { href: '/', label: c.nav.home },
-    { href: '/sobre', label: c.nav.about },
-    { href: '/#equipa', label: c.nav.team },
-    { href: '/servicos', label: c.nav.services },
-    { href: '/projectos', label: c.nav.work },
-    { href: '/contacto', label: c.nav.contact },
+    { href: '/#topo', id: 'topo', page: '/', label: c.nav.home },
+    { href: '/#projectos', id: 'projectos', page: '/projectos', label: c.nav.work },
+    { href: '/#servicos', id: 'servicos', page: '/servicos', label: c.nav.services },
+    { href: '/#sobre', id: 'sobre', page: '/sobre', label: c.nav.about },
+    { href: '/#equipa', id: 'equipa', page: '/sobre', label: c.nav.team },
+    { href: '/#contacto', id: 'contacto', page: '/contacto', label: c.nav.contact },
   ]
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : href.startsWith('/#') ? false : pathname?.startsWith(href))
+  const isActive = (href: string) => {
+    const l = links.find((x) => x.href === href)!
+    return pathname === '/' ? l.id === active : l.page !== '/' && pathname?.startsWith(l.page)
+  }
 
   return (
     <>
@@ -55,7 +78,7 @@ export default function Header() {
           <ul className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 lg:flex">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={`block rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive(l.href) ? 'bg-white text-black' : 'text-white/60 hover:text-white'}`}>
+                <Link href={l.href} onClick={() => setActive(l.id)} className={`block rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive(l.href) ? 'bg-white text-black' : 'text-white/60 hover:text-white'}`}>
                   {l.label}
                 </Link>
               </li>
