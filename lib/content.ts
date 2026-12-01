@@ -67,7 +67,11 @@ export const team: { key: 'ceo' | 'marketing' | 'designer' | 'developer1' | 'dev
     { name: 'linkedin', href: 'https://www.linkedin.com/in/daniel-francisco-vilanculo-3751a0353/' },
     { name: 'youtube', href: 'https://www.youtube.com/@OlharCotidiano' },
   ] },
-  { key: 'designer', image: '/images/team/vandro.webp', socials: [] },
+  { key: 'designer', image: '/images/team/vandro.webp', socials: [
+    { name: 'youtube', href: '#' },
+    { name: 'linkedin', href: '#' },
+    { name: 'instagram', href: '#' },
+  ] },
   { key: 'developer1', image: '/images/team/frank.webp', socials: [
     { name: 'linkedin', href: 'https://www.linkedin.com/in/frank-walter-simbine-94833a339' },
     { name: 'instagram', href: 'https://www.instagram.com/frank_walter_9' },

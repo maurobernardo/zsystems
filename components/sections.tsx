@@ -489,9 +489,7 @@ export function Team() {
                 <div className="relative h-[380px] overflow-hidden rounded-[1.6rem] md:h-[440px] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
                   <Image src={ceo.image} alt={ceoData.name} fill sizes="(min-width:768px) 58vw, 100vw" className="object-contain object-bottom" />
                   <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-                  <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-xs font-semibold backdrop-blur-md">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" /> {lang === 'pt' ? 'Beira, Moçambique' : 'Beira, Mozambique'}
-                  </span>
+                  
                 </div>
                 <div className="relative flex flex-1 flex-col px-3 pb-4 pt-7 md:px-5">
                   <div className="self-start"><Kicker icon="star">{ceoData.role}</Kicker></div>
