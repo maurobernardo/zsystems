@@ -481,62 +481,55 @@ export function Team() {
       <div className="wrap">
         <SectionHead kicker={c.team.kicker} icon="users" title={c.team.title} sub={t.subtitle} />
 
-        <Reveal>
-          <article className="gborder">
-            <div className="gin relative grid md:grid-cols-12">
-              <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-white/[0.06] blur-3xl" />
-              <div className="relative p-3 md:col-span-5 md:p-4">
-                <div className="relative aspect-[453/550] overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
-                  <Image src={ceo.image} alt={ceoData.name} fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover object-top" />
+        <div className="grid gap-4 md:grid-cols-12">
+          <Reveal className="md:col-span-7">
+            <article className="gborder h-full">
+              <div className="gin relative flex h-full flex-col p-3 md:p-4">
+                <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-white/[0.06] blur-3xl" />
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                  <Image src={ceo.image} alt={ceoData.name} fill sizes="(min-width:768px) 58vw, 100vw" className="object-cover object-top" />
                   <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
                   <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-xs font-semibold backdrop-blur-md">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" /> {lang === 'pt' ? 'Beira, Moçambique' : 'Beira, Mozambique'}
                   </span>
                 </div>
-              </div>
-              <div className="relative flex flex-col justify-center px-6 pb-10 pt-4 md:col-span-7 md:px-12 md:py-12">
-                <Kicker icon="star">{ceoData.role}</Kicker>
-                <h3 className="display mt-6 text-5xl md:text-7xl">{ceoData.name}</h3>
-                <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/60">{ceoData.bio}</p>
-                <figure className="relative mt-9 rounded-2xl border border-white/10 bg-white/[0.03] p-6 pt-7">
-                  <span className="absolute -top-4 left-6 grid h-8 w-8 place-items-center rounded-full bg-white text-xl font-extrabold leading-none text-black">“</span>
-                  <blockquote className="text-lg font-medium leading-relaxed text-white/90 md:text-xl">{c.team.quote}</blockquote>
-                </figure>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a href={CONTACT.waText(c.cta.msg)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-sm font-semibold text-black transition hover:bg-white/85">
-                    {lang === 'pt' ? 'Falar comigo' : 'Talk to me'}<span className="grid h-8 w-8 place-items-center rounded-full bg-black text-white"><WaIcon /></span>
-                  </a>
-                </div>
-                <div className="mt-8 flex items-center gap-4 border-t border-white/10 pt-6">
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">{lang === 'pt' ? 'Siga' : 'Follow'}</span>
-                  <MemberSocials links={ceo.socials} />
+                <div className="relative flex flex-1 flex-col px-3 pb-4 pt-7 md:px-5">
+                  <Kicker icon="star">{ceoData.role}</Kicker>
+                  <h3 className="display mt-5 text-5xl md:text-6xl">{ceoData.name}</h3>
+                  <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/60">{ceoData.bio}</p>
+                  <figure className="relative mb-8 mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6 pt-7">
+                    <span className="absolute -top-4 left-6 grid h-8 w-8 place-items-center rounded-full bg-white text-xl font-extrabold leading-none text-black">“</span>
+                    <blockquote className="text-lg font-medium leading-relaxed text-white/90">{c.team.quote}</blockquote>
+                  </figure>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+                    <a href={CONTACT.waText(c.cta.msg)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-sm font-semibold text-black transition hover:bg-white/85">
+                      {lang === 'pt' ? 'Falar comigo' : 'Talk to me'}<span className="grid h-8 w-8 place-items-center rounded-full bg-black text-white"><WaIcon /></span>
+                    </a>
+                    <MemberSocials links={ceo.socials} />
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
-        </Reveal>
-
-        <Reveal>
-          <article className="gborder mt-4">
-            <div className="gin relative grid md:grid-cols-12">
-              <div className="relative p-3 md:col-span-4 md:p-4">
-                <div className="relative aspect-square overflow-hidden rounded-[1.4rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
-                  <Image src={coo.image} alt={cooData.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-contain object-bottom" />
+            </article>
+          </Reveal>
+          <Reveal delay={100} className="md:col-span-5">
+            <article className="gborder h-full">
+              <div className="gin relative flex h-full flex-col p-3 md:p-4">
+                <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                  <Image src={coo.image} alt={cooData.name} fill sizes="(min-width:768px) 42vw, 100vw" className="object-contain object-bottom" />
+                </div>
+                <div className="relative flex flex-1 flex-col px-3 pb-4 pt-7 md:px-5">
+                  <Kicker icon="bolt">{cooData.role}</Kicker>
+                  <h3 className="display mt-5 text-4xl md:text-5xl">{cooData.name}</h3>
+                  <p className="mb-8 mt-4 text-base leading-relaxed text-white/60 md:text-lg">{cooData.bio}</p>
+                  <div className="mt-auto flex items-center gap-4 border-t border-white/10 pt-6">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">{lang === 'pt' ? 'Siga' : 'Follow'}</span>
+                    <MemberSocials links={coo.socials} />
+                  </div>
                 </div>
               </div>
-              <div className="relative flex flex-col justify-center px-6 pb-8 pt-2 md:col-span-8 md:px-10 md:py-10">
-                <Kicker icon="bolt">{cooData.role}</Kicker>
-                <h3 className="display mt-5 text-4xl md:text-5xl">{cooData.name}</h3>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">{cooData.bio}</p>
-                <div className="mt-7 flex items-center gap-4 border-t border-white/10 pt-5">
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">{lang === 'pt' ? 'Siga' : 'Follow'}</span>
-                  <MemberSocials links={coo.socials} />
-                </div>
-              </div>
-            </div>
-          </article>
-        </Reveal>
-
+            </article>
+          </Reveal>
+        </div>
         <div className="mb-6 mt-14 flex items-center gap-4">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/45">{c.team.rest}</p>
           <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
