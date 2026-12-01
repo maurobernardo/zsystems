@@ -486,15 +486,15 @@ export function Team() {
             <article className="gborder h-full">
               <div className="gin relative flex h-full flex-col p-3 md:p-4">
                 <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-white/[0.06] blur-3xl" />
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
-                  <Image src={ceo.image} alt={ceoData.name} fill sizes="(min-width:768px) 58vw, 100vw" className="object-cover object-top" />
+                <div className="relative h-[380px] overflow-hidden rounded-[1.6rem] md:h-[440px] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                  <Image src={ceo.image} alt={ceoData.name} fill sizes="(min-width:768px) 58vw, 100vw" className="object-contain object-bottom" />
                   <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
                   <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-xs font-semibold backdrop-blur-md">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" /> {lang === 'pt' ? 'Beira, Moçambique' : 'Beira, Mozambique'}
                   </span>
                 </div>
                 <div className="relative flex flex-1 flex-col px-3 pb-4 pt-7 md:px-5">
-                  <Kicker icon="star">{ceoData.role}</Kicker>
+                  <div className="self-start"><Kicker icon="star">{ceoData.role}</Kicker></div>
                   <h3 className="display mt-5 text-5xl md:text-6xl">{ceoData.name}</h3>
                   <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/60">{ceoData.bio}</p>
                   <figure className="relative mb-8 mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6 pt-7">
@@ -514,11 +514,11 @@ export function Team() {
           <Reveal delay={100} className="md:col-span-5">
             <article className="gborder h-full">
               <div className="gin relative flex h-full flex-col p-3 md:p-4">
-                <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                <div className="relative h-[380px] overflow-hidden rounded-[1.6rem] md:h-[440px] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
                   <Image src={coo.image} alt={cooData.name} fill sizes="(min-width:768px) 42vw, 100vw" className="object-contain object-bottom" />
                 </div>
                 <div className="relative flex flex-1 flex-col px-3 pb-4 pt-7 md:px-5">
-                  <Kicker icon="bolt">{cooData.role}</Kicker>
+                  <div className="self-start"><Kicker icon="bolt">{cooData.role}</Kicker></div>
                   <h3 className="display mt-5 text-4xl md:text-5xl">{cooData.name}</h3>
                   <p className="mb-8 mt-4 text-base leading-relaxed text-white/60 md:text-lg">{cooData.bio}</p>
                   <div className="mt-auto flex items-center gap-4 border-t border-white/10 pt-6">

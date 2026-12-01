@@ -101,7 +101,7 @@ export const translations = {
       },
       developer1: {
         name: 'Frank Walter Simbine',
-        role: 'Co-founder & COO',
+        role: 'COO',
         bio: 'Runs day-to-day operations at Z-Systems. He organises the team, sets delivery deadlines and makes sure every project reaches the client the way it was promised. He is also a web developer and still writes code.',
       },
       developer2: {
@@ -267,7 +267,7 @@ export const translations = {
       },
       developer1: {
         name: 'Frank Walter Simbine',
-        role: 'Co-fundador & COO',
+        role: 'COO',
         bio: 'Coordena as operações da Z-Systems. Organiza a equipa, define prazos de entrega e garante que cada projecto chega ao cliente como foi prometido. É também desenvolvedor web e continua a escrever código.',
       },
       developer2: {
