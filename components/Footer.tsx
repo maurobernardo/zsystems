@@ -33,7 +33,7 @@ export default function Footer() {
             <div>
               <p className="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/logo-clean.png" alt="" className="h-7 w-auto" />Z-Systems
+                <img src="/images/logo-clean.webp" alt="" className="h-7 w-auto" />Z-Systems
               </p>
               <p className="mt-4 max-w-md text-white/55">{c.footer.tagline}</p>
             </div>

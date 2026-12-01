@@ -71,7 +71,7 @@ export default function Header() {
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
         <nav className={`mx-auto flex max-w-[1240px] items-center justify-between rounded-full py-2 pl-5 pr-2 transition-all duration-500 ${scrolled ? 'border border-white/10 bg-[#111]/80 shadow-[0_10px_40px_rgba(0,0,0,.5)] backdrop-blur-xl' : 'border border-transparent'}`}>
           <Link href="/" className="flex items-center gap-2.5" aria-label="Z-Systems, início">
-            <Image src="/images/logo-clean.png" alt="" width={34} height={24} className="h-6 w-auto" priority />
+            <Image src="/images/logo-clean.webp" alt="" width={34} height={24} className="h-6 w-auto" priority />
             <span className="text-[17px] font-extrabold tracking-tight">Z-Systems</span>
           </Link>
 
@@ -106,7 +106,7 @@ export default function Header() {
         <aside className={`absolute right-0 top-0 flex h-full w-full max-w-sm flex-col border-l border-white/10 bg-[#0b0b0b] p-7 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? 'translate-x-0' : 'translate-x-full'}`}>
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2.5">
-              <Image src="/images/logo-clean.png" alt="" width={34} height={24} className="h-6 w-auto" />
+              <Image src="/images/logo-clean.webp" alt="" width={34} height={24} className="h-6 w-auto" />
               <span className="text-lg font-extrabold">Z-Systems</span>
             </span>
             <button onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-lg" aria-label="Fechar menu">×</button>

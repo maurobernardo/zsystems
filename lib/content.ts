@@ -22,12 +22,12 @@ export type Project = {
 }
 
 const projectsBase = [
-  { id: 'agro', title: 'Agro Tech Mozambique', technologies: ['React', 'Next.js', 'Tailwind CSS'], image: '/Projectos/Agro/1.png', link: 'https://agro-tech-mozambique.vercel.app/', gallery: '/Projectos/Agro', count: 9 },
-  { id: 'bioclean', title: 'BioClean Environment', technologies: ['React', 'Next.js', 'Tailwind CSS'], image: '/Projectos/Bio/1.png', link: 'https://bioclean-environment.vercel.app/pt', gallery: '/Projectos/Bio', count: 8 },
-  { id: 'ucm', title: 'Sistema Académico UCM-FEG', technologies: ['React', 'TypeScript', 'Laravel', 'PHP'], image: '/images/UCM.png', link: null, gallery: '/Projectos/UCM', count: 9 },
-  { id: 'deyril', title: 'Deyril Marlon', technologies: ['Next.js', 'TypeScript', 'Tailwind CSS'], image: '/images/Deyril.png', link: 'https://deyril-marlon.vercel.app/', gallery: '/Projectos/Deyril', count: 9 },
-  { id: 'samson', title: 'Samson Chifamba', technologies: ['React', 'Tailwind CSS'], image: '/images/Samson.png', link: 'https://samson-chifamba.vercel.app/', gallery: '/Projectos/Samson', count: 12 },
-  { id: 'feg', title: 'Gestão de Projectos FEG', technologies: ['Laravel', 'PHP'], image: '/images/Feg.png', link: null, gallery: null, count: 0 },
+  { id: 'agro', title: 'Agro Tech Mozambique', technologies: ['React', 'Next.js', 'Tailwind CSS'], image: '/Projectos/Agro/1.webp', link: 'https://agro-tech-mozambique.vercel.app/', gallery: '/Projectos/Agro', count: 9 },
+  { id: 'bioclean', title: 'BioClean Environment', technologies: ['React', 'Next.js', 'Tailwind CSS'], image: '/Projectos/Bio/1.webp', link: 'https://bioclean-environment.vercel.app/pt', gallery: '/Projectos/Bio', count: 8 },
+  { id: 'ucm', title: 'Sistema Académico UCM-FEG', technologies: ['React', 'TypeScript', 'Laravel', 'PHP'], image: '/images/UCM.webp', link: null, gallery: '/Projectos/UCM', count: 9 },
+  { id: 'deyril', title: 'Deyril Marlon', technologies: ['Next.js', 'TypeScript', 'Tailwind CSS'], image: '/images/Deyril.webp', link: 'https://deyril-marlon.vercel.app/', gallery: '/Projectos/Deyril', count: 9 },
+  { id: 'samson', title: 'Samson Chifamba', technologies: ['React', 'Tailwind CSS'], image: '/images/Samson.webp', link: 'https://samson-chifamba.vercel.app/', gallery: '/Projectos/Samson', count: 12 },
+  { id: 'feg', title: 'Gestão de Projectos FEG', technologies: ['Laravel', 'PHP'], image: '/images/Feg.webp', link: null, gallery: null, count: 0 },
 ]
 
 const projectsText = {
@@ -58,22 +58,22 @@ export const getProjects = (lang: Language): Project[] =>
 export type MemberSocial = { name: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'portfolio'; href: string }
 
 export const team: { key: 'ceo' | 'marketing' | 'designer' | 'developer1' | 'developer2'; image: string; socials: MemberSocial[] }[] = [
-  { key: 'ceo', image: '/images/team/ceo.png', socials: [
+  { key: 'ceo', image: '/images/team/ceo.webp', socials: [
     { name: 'github', href: 'https://github.com/maurobernardo' },
     { name: 'linkedin', href: 'https://www.linkedin.com/in/mauro-bernardo-zibane-5619b427a/' },
     { name: 'portfolio', href: 'https://mauro-zibanee.vercel.app/' },
   ] },
-  { key: 'marketing', image: '/images/team/daniel.png', socials: [
+  { key: 'marketing', image: '/images/team/daniel.webp', socials: [
     { name: 'linkedin', href: 'https://www.linkedin.com/in/daniel-francisco-vilanculo-3751a0353/' },
     { name: 'youtube', href: 'https://www.youtube.com/@OlharCotidiano' },
   ] },
-  { key: 'designer', image: '/images/team/vandro.png', socials: [] },
-  { key: 'developer1', image: '/images/team/frank.png', socials: [
+  { key: 'designer', image: '/images/team/vandro.webp', socials: [] },
+  { key: 'developer1', image: '/images/team/frank.webp', socials: [
     { name: 'linkedin', href: 'https://www.linkedin.com/in/frank-walter-simbine-94833a339' },
     { name: 'instagram', href: 'https://www.instagram.com/frank_walter_9' },
     { name: 'portfolio', href: 'https://frank-walter-simbine.vercel.app/' },
   ] },
-  { key: 'developer2', image: '/images/team/helton.png', socials: [
+  { key: 'developer2', image: '/images/team/helton.webp', socials: [
     { name: 'instagram', href: 'https://www.instagram.com/heltoncjr' },
     { name: 'linkedin', href: 'https://www.linkedin.com/in/helton-cunha-0a7b98408' },
   ] },
@@ -340,15 +340,15 @@ export const COPY = {
 
 export const TESTIMONIALS = {
   pt: [
-    { image: '/images/ceo1.png', name: 'Manuel de Andrade', role: 'CEO, BioClean Environment', quote: 'A Z-Systems transformou a nossa presença digital com um sistema moderno, rápido e seguro. A equipa foi proactiva e manteve uma comunicação clara do início ao fim.' },
-    { image: '/images/agro.jpeg', name: 'Celso Andre', role: 'CEO, Agro Tech Mozambique', quote: 'Conseguimos um website e plataformas web com design actual e excelente performance. O suporte técnico e a qualidade da entrega fizeram a diferença.' },
-    { image: '/images/Samson1.png', name: 'Samson Chifamba', role: 'IT Manager, Anantara', quote: 'Trabalhar com a Z-Systems foi muito profissional. Organizaram o processo, alinharam expectativas e entregaram um produto robusto e fácil de manter.' },
-    { image: '/images/marlon.png', name: 'Deyril Marlon', role: 'Analista Remoto, Data4Moz', quote: 'Criaram um portfólio com navegação fluida, tradução PT/EN e uma experiência visual premium. Recomendo pela qualidade e cuidado na entrega.' },
+    { image: '/images/ceo1.webp', name: 'Manuel de Andrade', role: 'CEO, BioClean Environment', quote: 'A Z-Systems transformou a nossa presença digital com um sistema moderno, rápido e seguro. A equipa foi proactiva e manteve uma comunicação clara do início ao fim.' },
+    { image: '/images/agro.webp', name: 'Celso Andre', role: 'CEO, Agro Tech Mozambique', quote: 'Conseguimos um website e plataformas web com design actual e excelente performance. O suporte técnico e a qualidade da entrega fizeram a diferença.' },
+    { image: '/images/Samson1.webp', name: 'Samson Chifamba', role: 'IT Manager, Anantara', quote: 'Trabalhar com a Z-Systems foi muito profissional. Organizaram o processo, alinharam expectativas e entregaram um produto robusto e fácil de manter.' },
+    { image: '/images/marlon.webp', name: 'Deyril Marlon', role: 'Analista Remoto, Data4Moz', quote: 'Criaram um portfólio com navegação fluida, tradução PT/EN e uma experiência visual premium. Recomendo pela qualidade e cuidado na entrega.' },
   ],
   en: [
-    { image: '/images/ceo1.png', name: 'Manuel de Andrade', role: 'CEO, BioClean Environment', quote: 'Z-Systems transformed our digital presence with a modern, fast and secure system. The team was proactive and communicated clearly from start to finish.' },
-    { image: '/images/agro.jpeg', name: 'Celso Andre', role: 'CEO, Agro Tech Mozambique', quote: 'We got a website and web platforms with a modern design and excellent performance. Support and delivery quality made the difference.' },
-    { image: '/images/Samson1.png', name: 'Samson Chifamba', role: 'IT Manager, Anantara', quote: 'Working with Z-Systems was very professional. They organised the process, aligned expectations and delivered a robust, maintainable product.' },
-    { image: '/images/marlon.png', name: 'Deyril Marlon', role: 'Remote Analyst, Data4Moz', quote: 'They built a portfolio with smooth navigation, PT/EN translation and a premium visual experience. I recommend them for their quality and care.' },
+    { image: '/images/ceo1.webp', name: 'Manuel de Andrade', role: 'CEO, BioClean Environment', quote: 'Z-Systems transformed our digital presence with a modern, fast and secure system. The team was proactive and communicated clearly from start to finish.' },
+    { image: '/images/agro.webp', name: 'Celso Andre', role: 'CEO, Agro Tech Mozambique', quote: 'We got a website and web platforms with a modern design and excellent performance. Support and delivery quality made the difference.' },
+    { image: '/images/Samson1.webp', name: 'Samson Chifamba', role: 'IT Manager, Anantara', quote: 'Working with Z-Systems was very professional. They organised the process, aligned expectations and delivered a robust, maintainable product.' },
+    { image: '/images/marlon.webp', name: 'Deyril Marlon', role: 'Remote Analyst, Data4Moz', quote: 'They built a portfolio with smooth navigation, PT/EN translation and a premium visual experience. I recommend them for their quality and care.' },
   ],
 }

@@ -187,7 +187,7 @@ export function SectionHead({ kicker, icon, title, sub, center = false, light = 
 }
 
 /** Small hero used by inner pages */
-export function PageHero({ title, sub, image = '/images/stock/devs.jpg' }: { title: string; sub: string; image?: string }) {
+export function PageHero({ title, sub, image = '/images/stock/devs.webp' }: { title: string; sub: string; image?: string }) {
   return (
     <section className="relative overflow-hidden pb-16 pt-40 md:pb-24 md:pt-48">
       {/* eslint-disable-next-line @next/next/no-img-element */}

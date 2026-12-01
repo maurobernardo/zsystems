@@ -20,7 +20,7 @@ const SITE_URL   = 'https://zsystems.online'
 const SITE_NAME  = 'Z-Systems'
 const SITE_TITLE = 'Z-Systems | Desenvolvimento de Software e Soluções Digitais'
 const SITE_DESC  = 'A Z-Systems é uma empresa de tecnologia em Moçambique especializada no desenvolvimento de websites, sistemas, plataformas digitais e soluções tecnológicas modernas para negócios, organizações e clientes em geral.'
-const SITE_LOGO  = `${SITE_URL}/images/logo11.png`
+const SITE_LOGO  = `${SITE_URL}/images/logo11.webp`
 const OG_IMAGE   = `${SITE_URL}/opengraph-image`
 
 /* ─── Metadata ───────────────────────────────────────────────────────────── */

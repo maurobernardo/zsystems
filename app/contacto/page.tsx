@@ -10,7 +10,7 @@ export default function Page() {
     <>
       <Header />
       <Shell>
-        <PageHero title={c.pages.contact[0]} sub={c.pages.contact[1]} image="/images/stock/handshake.jpg" />
+        <PageHero title={c.pages.contact[0]} sub={c.pages.contact[1]} image="/images/stock/handshake.webp" />
         <Contact /><FAQ />
       </Shell>
       <Footer />

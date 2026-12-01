@@ -53,7 +53,7 @@ export function Hero() {
   return (
     <section id="topo" className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pb-40 pt-32 text-center">
       <div className="absolute inset-0" style={{ transform: `translateY(${y * 0.3}px) scale(1.1)` }}>
-        <Image src="/images/stock/hero-team.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" />
+        <Image src="/images/stock/hero-team.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-40" />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black" />
       <div className="horizon" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function Blink() {
     <section ref={ref} className="relative h-[160vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="absolute inset-0" style={{ transform: `scale(${1.25 - p * 0.25})` }}>
-          <Image src="/images/stock/blink.jpg" alt="" fill sizes="100vw" className="object-cover" />
+          <Image src="/images/stock/blink.webp" alt="" fill sizes="100vw" className="object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
         <div className="relative flex h-full items-start justify-center pt-[16vh] text-center">
@@ -231,7 +231,7 @@ export function Pieces() {
   return (
     <section ref={ref} className="relative h-[380vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <Image src="/images/stock/laptop-dark.jpg" alt="" fill sizes="100vw" className="object-cover opacity-40" />
+        <Image src="/images/stock/laptop-dark.webp" alt="" fill sizes="100vw" className="object-cover opacity-40" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent,rgba(0,0,0,.85))]" />
 
         <div className="absolute inset-0 grid place-items-center px-4 text-center" style={{ opacity: 1 - titleOut, transform: `translateY(${titleOut * -40}px)` }}>
@@ -266,7 +266,7 @@ export function Impact() {
   const { c } = useCopy()
   return (
     <section className="relative overflow-hidden">
-      <Image src="/Projectos/Agro/1.png" alt="" fill sizes="100vw" className="object-cover object-top opacity-35" />
+      <Image src="/Projectos/Agro/1.webp" alt="" fill sizes="100vw" className="object-cover object-top opacity-35" />
       <div className="absolute inset-0 bg-gradient-to-b from-black via-black/40 to-black" />
       <div className="wrap relative grid min-h-[80vh] place-items-center py-24 text-center">
         <div>
@@ -287,7 +287,7 @@ export function About({ full = false }: { full?: boolean }) {
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
         <Reveal className="relative lg:col-span-6">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-            <Image src="/images/stock/devs.jpg" alt="Equipa a desenvolver software" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.5s] hover:scale-105" />
+            <Image src="/images/stock/devs.webp" alt="Equipa a desenvolver software" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.5s] hover:scale-105" />
           </div>
           <div className="float absolute -bottom-6 right-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-black/80 p-4 backdrop-blur-xl md:-right-6">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-black"><Icon name="map" /></span>
@@ -612,7 +612,7 @@ export function CTA() {
   return (
     <section className="px-3 py-10 sm:px-5">
       <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[2rem]">
-        <Image src="/images/stock/handshake.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <Image src="/images/stock/handshake.webp" alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-black/70" />
         <div className="relative px-6 py-20 text-center md:py-28">
           <Reveal>
@@ -677,7 +677,7 @@ export function Contact() {
         <SectionHead kicker={c.contact.kicker} icon="mail" title={c.contact.title} sub={c.contact.sub} />
         <div className="grid gap-4 lg:grid-cols-12">
           <Reveal className="relative overflow-hidden rounded-[2rem] border border-white/10 lg:col-span-5">
-            <Image src="/images/stock/handshake.jpg" alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover opacity-30" />
+            <Image src="/images/stock/handshake.webp" alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover opacity-30" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-black/95" />
             <div className="relative flex h-full flex-col p-7 md:p-9">
               <p className="text-2xl font-bold">{lang === 'pt' ? 'Fale directamente connosco' : 'Talk to us directly'}</p>

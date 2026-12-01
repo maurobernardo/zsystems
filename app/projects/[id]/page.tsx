@@ -33,7 +33,7 @@ export default function ProjectPage() {
     )
   }
 
-  const images = p.gallery ? Array.from({ length: p.count }, (_, i) => `${p.gallery}/${i + 1}.png`) : [p.image]
+  const images = p.gallery ? Array.from({ length: p.count }, (_, i) => `${p.gallery}/${i + 1}.webp`) : [p.image]
   const next = projects[(idx + 1) % projects.length]
 
   return (
