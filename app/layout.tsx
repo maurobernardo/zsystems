@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
-import Script from 'next/script'
 import { Analytics }     from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
+import { COPY } from '@/lib/content'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 import GoogleAnalytics      from '@/components/GoogleAnalytics'
 
@@ -21,7 +21,7 @@ const SITE_NAME  = 'Z-Systems'
 const SITE_TITLE = 'Z-Systems | Desenvolvimento de Software e Soluções Digitais'
 const SITE_DESC  = 'A Z-Systems é uma empresa de tecnologia em Moçambique especializada no desenvolvimento de websites, sistemas, plataformas digitais e soluções tecnológicas modernas para negócios, organizações e clientes em geral.'
 const SITE_LOGO  = `${SITE_URL}/images/logo11.png`
-const OG_IMAGE   = `${SITE_URL}/og-image.png`
+const OG_IMAGE   = `${SITE_URL}/opengraph-image`
 
 /* ─── Metadata ───────────────────────────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -42,19 +42,13 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   openGraph: {
-    type: 'website', locale: 'pt_MZ', alternateLocale: 'en_US',
+    type: 'website', locale: 'pt_MZ',
     url: SITE_URL, siteName: SITE_NAME, title: SITE_TITLE, description: SITE_DESC,
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Z-Systems — Empresa de Tecnologia em Beira', type: 'image/png' }],
   },
-  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESC, images: [OG_IMAGE] },
-  icons: {
-    icon: [{ url: '/images/logo11.png', type: 'image/png' }, { url: '/favicon.ico', sizes: '48x48' }],
-    apple: [{ url: '/images/logo11.png', sizes: '180x180', type: 'image/png' }],
-    shortcut: '/images/logo11.png',
-  },
+  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESC },
   manifest: '/manifest.json',
-  alternates: { canonical: SITE_URL, languages: { 'pt-MZ': SITE_URL, 'en-US': `${SITE_URL}/en` } },
-  verification: { google: 'YOUR_GOOGLE_SITE_VERIFICATION_CODE' },
+  alternates: { canonical: SITE_URL },
+  formatDetection: { telephone: true, email: true, address: true },
 }
 
 /* ─── JSON-LD ────────────────────────────────────────────────────────────── */
@@ -77,7 +71,11 @@ const jsonLd = {
       '@type': 'WebSite', '@id': `${SITE_URL}/#website`,
       url: SITE_URL, name: SITE_NAME, description: SITE_DESC,
       publisher: { '@id': `${SITE_URL}/#organization` },
-      inLanguage: ['pt-MZ', 'en-US'],
+      inLanguage: 'pt-MZ',
+    },
+    {
+      '@type': 'FAQPage', '@id': `${SITE_URL}/#faq`,
+      mainEntity: COPY.pt.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     },
     {
       '@type': 'LocalBusiness', '@id': `${SITE_URL}/#localbusiness`,
@@ -85,7 +83,12 @@ const jsonLd = {
       telephone: '+258870107006', priceRange: '$$',
       address: { '@type': 'PostalAddress', streetAddress: 'Ponta-Gea', addressLocality: 'Beira', addressRegion: 'Sofala', addressCountry: 'MZ' },
       geo: { '@type': 'GeoCoordinates', latitude: -19.8436, longitude: 34.8389 },
-      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday'], opens: '08:00', closes: '18:00' }],
+      openingHoursSpecification: [
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday'], opens: '09:00', closes: '18:00' },
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday'], opens: '10:00', closes: '14:00' },
+      ],
+      email: 'info@zsystems.online',
+      areaServed: [{ '@type': 'Country', name: 'Mozambique' }, 'Africa'],
     },
   ],
 }
@@ -95,14 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt" className={jakarta.variable}>
       <head>
-        <Script
-          id="json-ld-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-          strategy="beforeInteractive"
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <meta name="theme-color" content="#000000" />
         <meta name="msapplication-TileColor" content="#000000" />
         <meta name="geo.region" content="MZ-S" />

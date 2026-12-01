@@ -6,10 +6,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/', '/admin/'],
+        disallow: ['/api/'],
       },
     ],
     sitemap: 'https://zsystems.online/sitemap.xml',
-    host: 'https://zsystems.online',
   }
 }

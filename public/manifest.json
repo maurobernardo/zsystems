@@ -1,11 +1,11 @@
 {
-  "name": "Z-Systems — Soluções de TI",
+  "name": "Z-Systems, Soluções de TI",
   "short_name": "Z-Systems",
   "description": "Empresa de tecnologia baseada em Beira, Moçambique. Desenvolvimento web, sistemas empresariais e infraestrutura.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020408",
-  "theme_color": "#020408",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "orientation": "portrait-primary",
   "lang": "pt",
   "categories": ["business", "productivity", "utilities"],
@@ -25,7 +25,7 @@
   ],
   "screenshots": [
     {
-      "src": "/og-image.png",
+      "src": "/opengraph-image",
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
