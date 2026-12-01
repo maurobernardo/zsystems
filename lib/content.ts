@@ -58,7 +58,7 @@ export const getProjects = (lang: Language): Project[] =>
 export type MemberSocial = { name: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'portfolio'; href: string }
 
 export const team: { key: 'ceo' | 'marketing' | 'designer' | 'developer1' | 'developer2'; image: string; socials: MemberSocial[] }[] = [
-  { key: 'ceo', image: '/images/team/ceo.webp', socials: [
+  { key: 'ceo', image: '/images/mauro.webp', socials: [
     { name: 'github', href: 'https://github.com/maurobernardo' },
     { name: 'linkedin', href: 'https://www.linkedin.com/in/mauro-bernardo-zibane-5619b427a/' },
     { name: 'portfolio', href: 'https://mauro-zibanee.vercel.app/' },

@@ -483,8 +483,8 @@ export function Team() {
             <div className="gin relative grid md:grid-cols-12">
               <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-white/[0.06] blur-3xl" />
               <div className="relative p-3 md:col-span-5 md:p-4">
-                <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
-                  <Image src={ceo.image} alt={ceoData.name} fill sizes="(min-width:768px) 40vw, 100vw" className="object-contain object-bottom" />
+                <div className="relative aspect-[453/550] overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                  <Image src={ceo.image} alt={ceoData.name} fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover object-top" />
                   <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
                   <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-xs font-semibold backdrop-blur-md">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" /> {lang === 'pt' ? 'Beira, Moçambique' : 'Beira, Mozambique'}
