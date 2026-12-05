@@ -287,7 +287,7 @@ export function About({ full = false }: { full?: boolean }) {
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
         <Reveal className="relative lg:col-span-6">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-            <Image src="/images/stock/devs.webp" alt="Equipa a desenvolver software" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.5s] hover:scale-105" />
+            <Image src="/images/about-servidor.webp" alt="Membro da equipa Z-Systems a trabalhar junto a um bastidor de servidores" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.5s] hover:scale-105" />
           </div>
           <div className="float absolute -bottom-6 right-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-black/80 p-4 backdrop-blur-xl md:-right-6">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-black"><Icon name="map" /></span>
