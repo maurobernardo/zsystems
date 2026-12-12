@@ -57,27 +57,27 @@ export const getProjects = (lang: Language): Project[] =>
 
 export type MemberSocial = { name: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'portfolio'; href: string }
 
-export const team: { key: 'ceo' | 'marketing' | 'designer' | 'developer1' | 'developer2'; image: string; socials: MemberSocial[] }[] = [
-  { key: 'ceo', image: '/images/team/ceo.webp', socials: [
+export const team: { key: 'ceo' | 'marketing' | 'designer' | 'developer1' | 'developer2'; image: string; card: string; socials: MemberSocial[] }[] = [
+  { key: 'ceo', card: '/images/team/card-ceo.webp', image: '/images/team/ceo.webp', socials: [
     { name: 'github', href: 'https://github.com/maurobernardo' },
     { name: 'linkedin', href: 'https://www.linkedin.com/in/mauro-bernardo-zibane-5619b427a/' },
     { name: 'portfolio', href: 'https://mauro-zibanee.vercel.app/' },
   ] },
-  { key: 'marketing', image: '/images/team/daniel.webp', socials: [
+  { key: 'marketing', card: '/images/team/card-daniel.webp', image: '/images/team/daniel.webp', socials: [
     { name: 'linkedin', href: 'https://www.linkedin.com/in/daniel-francisco-vilanculo-3751a0353/' },
     { name: 'youtube', href: 'https://www.youtube.com/@OlharCotidiano' },
   ] },
-  { key: 'designer', image: '/images/team/vandro.webp', socials: [
+  { key: 'designer', card: '/images/team/card-vandro.webp', image: '/images/team/vandro.webp', socials: [
     { name: 'youtube', href: '#' },
     { name: 'linkedin', href: '#' },
     { name: 'instagram', href: '#' },
   ] },
-  { key: 'developer1', image: '/images/team/frank.webp', socials: [
+  { key: 'developer1', card: '/images/team/card-frank.webp', image: '/images/team/frank.webp', socials: [
     { name: 'linkedin', href: 'https://www.linkedin.com/in/frank-walter-simbine-94833a339' },
     { name: 'instagram', href: 'https://www.instagram.com/frank_walter_9' },
     { name: 'portfolio', href: 'https://frank-walter-simbine.vercel.app/' },
   ] },
-  { key: 'developer2', image: '/images/team/helton.webp', socials: [
+  { key: 'developer2', card: '/images/team/card-helton.webp', image: '/images/team/helton.webp', socials: [
     { name: 'instagram', href: 'https://www.instagram.com/heltoncjr' },
     { name: 'linkedin', href: 'https://www.linkedin.com/in/helton-cunha-0a7b98408' },
   ] },
