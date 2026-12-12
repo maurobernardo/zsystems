@@ -486,7 +486,7 @@ export function Team() {
             <article className="gborder h-full">
               <div className="gin relative flex h-full flex-col p-3 md:p-4">
                 <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-white/[0.06] blur-3xl" />
-                <div className="relative h-[380px] overflow-hidden rounded-[1.6rem] md:h-[440px] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
                   <Image src={ceo.card} alt={ceoData.name} fill sizes="(min-width:768px) 58vw, 100vw" className="object-cover object-center" />
                   <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
                   
@@ -512,7 +512,7 @@ export function Team() {
           <Reveal delay={100} className="md:col-span-5">
             <article className="gborder h-full">
               <div className="gin relative flex h-full flex-col p-3 md:p-4">
-                <div className="relative h-[380px] overflow-hidden rounded-[1.6rem] md:h-[440px] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
+                <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
                   <Image src={coo.card} alt={cooData.name} fill sizes="(min-width:768px) 42vw, 100vw" className="object-cover object-center" />
                 </div>
                 <div className="relative flex flex-1 flex-col px-3 pb-4 pt-7 md:px-5">
