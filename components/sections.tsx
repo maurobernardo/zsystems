@@ -471,90 +471,50 @@ export function Process() {
 export function Team() {
   const { c, lang } = useCopy()
   const t = translations[lang].team
-  const [ceo, ...others] = team
-  const ceoData = t[ceo.key]
-  const coo = others.find((m) => m.key === 'developer1')!
-  const cooData = t[coo.key]
-  const rest = others.filter((m) => m !== coo)
+  const order = ['ceo', 'developer1', 'marketing', 'developer2', 'designer'] as const
+  const members = order.map((k) => team.find((m) => m.key === k)!)
+  const Card = ({ m, i, lead }: { m: (typeof team)[number]; i: number; lead?: boolean }) => {
+    const p = t[m.key]
+    return (
+      <Reveal delay={i * 80} className="h-full">
+        <article className="gborder h-full">
+          <div className="gin relative flex h-full flex-col p-3">
+            <div className="relative aspect-square overflow-hidden rounded-[1.4rem] bg-black">
+              <Image src={m.card} alt={p.name} fill sizes={lead ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 33vw, 100vw'} className="object-cover" />
+            </div>
+            <div className="flex flex-1 flex-col px-3 pb-3 pt-6 md:px-4">
+              <div className="self-start"><Kicker icon={m.key === 'ceo' ? 'star' : 'bolt'}>{p.role}</Kicker></div>
+              <h3 className={`display mt-4 ${lead ? 'text-4xl md:text-5xl' : 'text-3xl'}`}>{p.name}</h3>
+              <p className="mb-6 mt-3 text-base leading-relaxed text-white/60">{p.bio}</p>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                {m.key === 'ceo' ? (
+                  <a href={CONTACT.waText(c.cta.msg)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-sm font-semibold text-black transition hover:bg-white/85">
+                    {lang === 'pt' ? 'Falar comigo' : 'Talk to me'}<span className="grid h-8 w-8 place-items-center rounded-full bg-black text-white"><WaIcon /></span>
+                  </a>
+                ) : (
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">{lang === 'pt' ? 'Siga' : 'Follow'}</span>
+                )}
+                <MemberSocials links={m.socials} />
+              </div>
+            </div>
+          </div>
+        </article>
+      </Reveal>
+    )
+  }
   return (
     <section id="equipa" className="section scroll-mt-24">
       <div className="wrap">
         <SectionHead kicker={c.team.kicker} icon="users" title={c.team.title} sub={t.subtitle} />
-
-        <div className="grid gap-4 md:grid-cols-12">
-          <Reveal className="md:col-span-7">
-            <article className="gborder h-full">
-              <div className="gin relative flex h-full flex-col p-3 md:p-4">
-                <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-white/[0.06] blur-3xl" />
-                <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
-                  <Image src={ceo.card} alt={ceoData.name} fill sizes="(min-width:768px) 58vw, 100vw" className="object-cover object-center" />
-                  <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-                  
-                </div>
-                <div className="relative flex flex-1 flex-col px-3 pb-4 pt-7 md:px-5">
-                  <div className="self-start"><Kicker icon="star">{ceoData.role}</Kicker></div>
-                  <h3 className="display mt-5 text-5xl md:text-6xl">{ceoData.name}</h3>
-                  <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/60">{ceoData.bio}</p>
-                  <figure className="relative mb-8 mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6 pt-7">
-                    <span className="absolute -top-4 left-6 grid h-8 w-8 place-items-center rounded-full bg-white text-xl font-extrabold leading-none text-black">“</span>
-                    <blockquote className="text-lg font-medium leading-relaxed text-white/90">{c.team.quote}</blockquote>
-                  </figure>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-                    <a href={CONTACT.waText(c.cta.msg)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-sm font-semibold text-black transition hover:bg-white/85">
-                      {lang === 'pt' ? 'Falar comigo' : 'Talk to me'}<span className="grid h-8 w-8 place-items-center rounded-full bg-black text-white"><WaIcon /></span>
-                    </a>
-                    <MemberSocials links={ceo.socials} />
-                  </div>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-          <Reveal delay={100} className="md:col-span-5">
-            <article className="gborder h-full">
-              <div className="gin relative flex h-full flex-col p-3 md:p-4">
-                <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)]">
-                  <Image src={coo.card} alt={cooData.name} fill sizes="(min-width:768px) 42vw, 100vw" className="object-cover object-center" />
-                </div>
-                <div className="relative flex flex-1 flex-col px-3 pb-4 pt-7 md:px-5">
-                  <div className="self-start"><Kicker icon="bolt">{cooData.role}</Kicker></div>
-                  <h3 className="display mt-5 text-4xl md:text-5xl">{cooData.name}</h3>
-                  <p className="mb-8 mt-4 text-base leading-relaxed text-white/60 md:text-lg">{cooData.bio}</p>
-                  <div className="mt-auto flex items-center gap-4 border-t border-white/10 pt-6">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">{lang === 'pt' ? 'Siga' : 'Follow'}</span>
-                    <MemberSocials links={coo.socials} />
-                  </div>
-                </div>
-              </div>
-            </article>
-          </Reveal>
+        <div className="grid gap-4 md:grid-cols-2">
+          {members.slice(0, 2).map((m, i) => <Card key={m.key} m={m} i={i} lead />)}
         </div>
         <div className="mb-6 mt-14 flex items-center gap-4">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/45">{c.team.rest}</p>
           <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {rest.map((m, i) => {
-            const p = t[m.key]
-            return (
-              <Reveal key={m.key} delay={i * 80} className="h-full">
-                <article className="gborder gborder-sm group h-full transition-transform duration-500 hover:-translate-y-1.5">
-                  <div className="gin flex flex-col p-2.5">
-                    <div tabIndex={0} className="relative aspect-square overflow-hidden rounded-[1.1rem] bg-[radial-gradient(ellipse_at_50%_35%,#3a3a3a,#141414_70%)] outline-none">
-                      <Image src={m.card} alt={p.name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                      <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/95 via-black/70 to-black/10 p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
-                        <p className="translate-y-3 text-left text-sm leading-relaxed text-white/90 transition-transform duration-500 group-hover:translate-y-0 group-focus-within:translate-y-0">{p.bio}</p>
-                      </div>
-                    </div>
-                    <div className="flex flex-1 flex-col items-center p-3.5 pb-2 text-center">
-                      <p className="text-lg font-bold leading-tight">{p.name}</p>
-                      <span className="mt-2 w-fit rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium text-white/70">{p.role}</span>
-                      <MemberSocials links={m.socials} className="mt-auto justify-center pt-5" />
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            )
-          })}
+        <div className="grid gap-4 md:grid-cols-3">
+          {members.slice(2).map((m, i) => <Card key={m.key} m={m} i={i} />)}
         </div>
       </div>
     </section>
